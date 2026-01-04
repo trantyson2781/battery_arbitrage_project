@@ -1,0 +1,7 @@
+pandas
+gridstatus
+xgboost
+scikit-learn
+plotly
+strenum
+jupyter
