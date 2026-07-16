@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "battery-arbitrage"
+version = "0.1.0"
+description = "CAISO price forecasting and battery arbitrage evaluation"
+readme = "README.md"
+requires-python = ">=3.11"
+
+# Python >=3.11 provides enum.StrEnum natively, which is what gridstatus needs.
+# On 3.10 this required monkey-patching the stdlib enum module; pinning 3.11
+# removes that hack and the `strenum` dependency along with it.
+dependencies = [
+    "pandas>=2.3,<3",
+    "gridstatus>=0.34,<0.35",
+    "xgboost>=3.1,<4",
+    "scikit-learn>=1.7,<2",
+    "plotly>=6.5,<7",
+    "scipy>=1.15,<2",
+    "pyarrow>=24",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.1",
+    "pytest-cov>=5",
+    "jupyter>=1.1",
+    "nbconvert>=7.16",
+    "nbstripout>=0.7",
+    "ruff>=0.9",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/battery_arbitrage"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
